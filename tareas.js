@@ -32,3 +32,34 @@ function ejecutarTarea(tarea, callback) {
     callback();
   }, duracion);
 }
+
+// Función final
+function registroFinal() {
+  console.log("Todas las tareas han sido registradas exitosamente.");
+
+  const lista = document.getElementById("lista");
+
+  const item = document.createElement("li");
+  item.textContent = "Todas las tareas han sido registradas exitosamente.";
+  item.style.fontWeight = "bold";
+
+  lista.appendChild(item);
+}
+
+// Función principal
+function iniciar() {
+  const lista = document.getElementById("lista");
+  lista.innerHTML = "";
+
+  let completadas = 0;
+
+  tareas.forEach((tarea) => {
+    ejecutarTarea(tarea, () => {
+      completadas++;
+
+      if (completadas === tareas.length) {
+        registroFinal();
+      }
+    });
+  });
+}
